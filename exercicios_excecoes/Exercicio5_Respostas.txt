@@ -1,0 +1,41 @@
+EXERCÍCIO 5 - RESPOSTAS TEÓRICAS
+
+1. Qual a diferença entre Error e Exception?
+
+Error:
+- Representa problemas graves no sistema que geralmente não podem ser recuperados
+- Não devem ser capturados pelo código da aplicação
+- Exemplos: OutOfMemoryError, StackOverflowError, VirtualMachineError
+- Indicam falhas na JVM ou no ambiente de execução
+
+Exception:
+- Representa condições excepcionais que podem ser tratadas pelo programa
+- Podem ser capturadas e tratadas adequadamente
+- Dividem-se em checked (verificadas) e unchecked (não verificadas)
+- Exemplos: IOException, SQLException, NullPointerException
+
+2. O que são exceções verificadas (checked)? Dê dois exemplos.
+
+Exceções verificadas são aquelas que DEVEM ser tratadas em tempo de compilação.
+O compilador força o programador a tratar essas exceções usando try-catch ou throws.
+
+Exemplos:
+- IOException: Lançada em operações de entrada/saída
+- SQLException: Lançada em operações com banco de dados
+
+3. O que acontece se o finally contiver um return?
+
+Se o bloco finally contém um return:
+- O valor retornado pelo finally sobrescreve qualquer return anterior do try ou catch
+- Isso pode mascarar exceções e tornar o código confuso
+- É considerada uma má prática de programação
+- O return do finally sempre será executado, mesmo se houver exceção
+
+4. É boa prática capturar Throwable? Justifique.
+
+NÃO é boa prática capturar Throwable porque:
+- Throwable é a superclasse de Error e Exception
+- Capturar Error pode mascarar problemas graves do sistema
+- Errors geralmente indicam falhas irrecuperáveis (OutOfMemoryError, etc.)
+- Pode impedir que a JVM trate adequadamente problemas críticos
+- Melhor prática: capturar apenas Exception ou suas subclasses específicas
